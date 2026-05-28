@@ -1,0 +1,210 @@
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Chocolate Day!</title>
+    <style>
+        body { 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background: #2b1008; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            overflow: hidden; 
+            color: #fff; 
+        }
+        .container { 
+            text-align: center; 
+            position: relative; 
+            width: 320px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .chocolate-box { 
+            position: absolute; 
+            width: 280px; 
+            height: 120px; 
+            background: linear-gradient(145deg, #5e3015, #3b1d0c); 
+            border-radius: 8px; 
+            cursor: pointer; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6); 
+            transition: all 0.5s ease-in-out; 
+            z-index: 10; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            border: 2px solid #753b19;
+        }
+        .chocolate-box:hover { 
+            transform: scale(1.05); 
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+        }
+        .wrapper-text { 
+            font-size: 22px; 
+            color: #ffd700; 
+            font-weight: bold; 
+            letter-spacing: 1px; 
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8); 
+            pointer-events: none;
+        }
+        .message-panel { 
+            position: absolute; 
+            width: 300px; 
+            padding: 30px 20px; 
+            background: #fff8f0; 
+            border-radius: 12px; 
+            color: #333; 
+            opacity: 0; 
+            transform: scale(0.8) translateY(20px); 
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-sizing: border-box; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4); 
+            z-index: 5; 
+            border: 2px solid #d4a373;
+        }
+        .shayari { 
+            font-style: italic; 
+            color: #6b3e1b; 
+            margin: 20px 0 10px 0; 
+            font-size: 1.1em; 
+            border-left: 4px solid #d4a373; 
+            padding-left: 12px; 
+            text-align: left; 
+            line-height: 1.5;
+            display: none; 
+            opacity: 0; 
+            transition: opacity 1s;
+        }
+        .code-box { 
+            background: #1e1e1e; 
+            color: #00ff00; 
+            padding: 12px; 
+            border-radius: 6px; 
+            font-family: 'Courier New', Courier, monospace; 
+            font-size: 14px;
+            letter-spacing: 1px; 
+            margin-bottom: 5px; 
+            cursor: pointer; 
+            transition: all 0.3s;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            word-wrap: break-word;
+        }
+        .code-box:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+        }
+        .hint { 
+            font-size: 0.85em; 
+            color: #888; 
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #5e3015;
+            margin-top: 0;
+            font-size: 1.6em;
+            letter-spacing: 0.5px;
+        }
+        .floating-heart {
+            position: absolute;
+            color: #ff4757;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 2s linear forwards;
+            z-index: 20;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="chocolate-box" id="choco-box" onclick="unwrap()">
+            <div class="wrapper-text">Tap to Unwrap 🍫</div>
+        </div>
+        
+        <div class="message-panel" id="msg-panel">
+            <h2>Happy Chocolate Day!</h2>
+            <div class="code-box" id="secret-code" onclick="decode()">
+                01001001 01001100 01001111 01010110 01000101 01011001 01001111 01010101
+            </div>
+            <div class="hint" id="hint-text">(Tap the binary code to decrypt)</div>
+            
+            <div class="shayari" id="shayari">
+                "Jaise chocolate ki mithaas labon par ghul jaati hai,<br>
+                Tumhari ek muskurahat mere dil mein utar jaati hai."<br><br>
+                <b>Radhu tu meri bff hai ! ❤️🍫</b>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function unwrap() {
+            const box = document.getElementById('choco-box');
+            const msg = document.getElementById('msg-panel');
+            
+            // Slide the chocolate wrapper up and fade out
+            box.style.transform = 'translateY(-150px) rotate(15deg)';
+            box.style.opacity = '0';
+            
+            setTimeout(() => {
+                box.style.display = 'none';
+                
+                // Pop in the message panel
+                msg.style.opacity = '1';
+                msg.style.transform = 'scale(1) translateY(0)';
+            }, 300);
+        }
+
+        function decode() {
+            const codeBox = document.getElementById('secret-code');
+            const hint = document.getElementById('hint-text');
+            const shayari = document.getElementById('shayari');
+            
+            if(codeBox.innerText === "I MISS YOU ALLOTS MORNING SE LE KRR EVENING TAK !") return;
+
+            // Hacker decoding effect
+            codeBox.style.color = "#ff4757";
+            codeBox.style.fontWeight = "bold";
+            codeBox.innerText = "Decrypting...";
+            
+            setTimeout(() => {
+                codeBox.innerText = "I LOVE YOU MERI JAAN!";
+                codeBox.style.background = "#fff0f3";
+                codeBox.style.border = "1px solid #ff4757";
+                hint.style.display = "none";
+                
+                shayari.style.display = "block";
+                setTimeout(() => {
+                    shayari.style.opacity = "1";
+                    createHearts();
+                }, 100);
+            }, 1200);
+        }
+
+        function createHearts() {
+            for(let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    let heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.className = 'floating-heart';
+                    heart.style.left = (Math.random() * 80 + 10) + '%';
+                    heart.style.bottom = '20%';
+                    document.getElementById('msg-panel').appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>"""
+
+with open("chocolate_day_message.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+print("File generated.")
